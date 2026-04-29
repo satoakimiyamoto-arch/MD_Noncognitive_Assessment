@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非認知能力セルフチェック | MEDICALDIG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B3A6B;
+  --navy-mid:#24508F;
+  --navy-light:#2E6AB5;
+  --navy-dark:#0F2347;
+  --accent:#D4A017;
+  --accent-light:#F0C84A;
+  --accent-bg:#FDF6E3;
+  --gray-bg:#F7F8FA;
+  --gray-line:#E4E9F0;
+  --gray-mid:#8A9AB5;
+  --text:#1A2535;
+  --text-mid:#4A5A72;
+  --text-light:#7A8A9E;
+  --white:#FFFFFF;
+  --quality:#1A5276;
+  --quality-bg:#EBF5FB;
+  --amount:#7D6608;
+  --amount-bg:#FEF9E7;
+  --efficient:#1D6A3A;
+  --efficient-bg:#EAFAF1;
+  --mentality:#6C3483;
+  --mentality-bg:#F5EEF8;
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:16px;
+  --shadow-sm:0 1px 4px rgba(27,58,107,.07);
+  --shadow-md:0 4px 16px rgba(27,58,107,.10);
+  --shadow-lg:0 8px 32px rgba(27,58,107,.13);
+}
+
+body{
+  font-family:'Noto Serif JP',serif;
+  background:var(--gray-bg);
+  color:var(--text);
+  min-height:100vh;
+  font-size:15px;
+  line-height:1.8;
+}
+
+/* ── HEADER ─────────────────────────────────────────── */
+.hd{
+  background:var(--navy-dark);
+  border-bottom:2px solid var(--accent);
+  padding:0 32px;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.hd-inner{
+  max-width:1080px;
+  margin:0 auto;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.hd-logo{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
+.hd-logo-en{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  font-weight:600;
+  color:var(--white);
+  letter-spacing:.12em;
+}
+.hd-logo-en span{color:var(--accent)}
+.hd-logo-ja{
+  font-size:10px;
+  color:var(--gray-mid);
+  letter-spacing:.08em;
+  font-weight:300;
+}
+.hd-badge{
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  color:var(--accent);
+  border:1px solid rgba(212,160,23,.4);
+  border-radius:3px;
+  padding:3px 10px;
+  text-transform:uppercase;
+}
+
+/* ── PROGRESS ────────────────────────────────────────── */
+.pg-wrap{
+  background:var(--white);
+  border-bottom:1px solid var(--gray-line);
+  padding:12px 32px;
+  display:none;
+  box-shadow:var(--shadow-sm);
+}
+.pg-inner{max-width:1080px;margin:0 auto}
+.pg-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.pg-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;
+  color:var(--navy);
+  font-weight:600;
+  letter-spacing:.06em;
+}
+.pg-pct{
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;
+  color:var(--accent);
+  font-weight:600;
+}
+.pg-track{
+  height:3px;
+  background:var(--gray-line);
+  border-radius:2px;
+  overflow:hidden;
+}
+.pg-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--navy-mid),var(--accent));
+  border-radius:2px;
+  transition:width .6s cubic-bezier(.4,0,.2,1);
+  width:0;
+}
+
+/* ── WRAP ────────────────────────────────────────────── */
+.wrap{
+  max-width:1080px;
+  margin:0 auto;
+  padding:36px 32px 100px;
+}
+
+/* ── INTRO ───────────────────────────────────────────── */
+.intro{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  border:1px solid var(--gray-line);
+  overflow:hidden;
+  box-shadow:var(--shadow-md);
+}
+.intro-hero{
+  background:var(--navy-dark);
+  padding:56px 48px 48px;
+  position:relative;
+  overflow:hidden;
+}
+.intro-hero::before{
+  content:'';
+  position:absolute;
+  top:-60px;right:-60px;
+  width:300px;height:300px;
+  border-radius:50%;
+  background:rgba(212,160,23,.06);
+  pointer-events:none;
+}
+.intro-hero::after{
+  content:'';
+  position:absolute;
+  bottom:-80px;left:-40px;
+  width:200px;height:200px;
+  border-radius:50%;
+  background:rgba(255,255,255,.03);
+  pointer-events:none;
+}
+.intro-eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.2em;
+  color:var(--accent);
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+.intro-hero h1{
+  font-family:'Noto Serif JP',serif;
+  color:var(--white);
+  font-size:26px;
+  font-weight:500;
+  line-height:1.7;
+  margin-bottom:16px;
+  letter-spacing:.03em;
+}
+.intro-hero h1 em{
+  color:var(--accent);
+  font-style:normal;
+  font-weight:700;
+}
+.intro-hero p{
+  color:rgba(255,255,255,.55);
+  font-size:13px;
+  line-height:1.9;
+  font-weight:300;
+}
+.intro-body{padding:40px 48px 48px}
+.intro-body > p{
+  font-size:14px;
+  color:var(--text-mid);
+  line-height:2;
+  margin-bottom:16px;
+  font-weight:300;
+}
+.intro-divider{
+  width:40px;height:2px;
+  background:var(--accent);
+  margin:28px 0;
+  border-radius:1px;
+}
+.intro-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  margin:28px 0 36px;
+  border-top:1px solid var(--gray-line);
+  border-bottom:1px solid var(--gray-line);
+}
+.stat{
+  padding:24px 16px;
+  text-align:center;
+  position:relative;
+}
+.stat+.stat::before{
+  content:'';
+  position:absolute;
+  left:0;top:20%;
+  height:60%;
+  width:1px;
+  background:var(--gray-line);
+}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;
+  font-weight:400;
+  color:var(--navy);
+  letter-spacing:.02em;
+  line-height:1;
+  display:block;
+}
+.stat-unit{
+  font-family:'Noto Serif JP',serif;
+  font-size:13px;
+  font-weight:300;
+  color:var(--navy);
+}
+.stat-label{
+  font-family:'Noto Serif JP',serif;
+  font-size:11px;
+  color:var(--text-light);
+  margin-top:8px;
+  font-weight:300;
+  letter-spacing:.06em;
+  display:block;
+}
+.btn-start{
+  display:block;
+  width:100%;
+  background:var(--navy);
+  color:var(--white);
+  border:none;
+  border-radius:var(--radius-md);
+  padding:18px 24px;
+  font-family:'Noto Serif JP',serif;
+  font-size:15px;
+  font-weight:500;
+  cursor:pointer;
+  letter-spacing:.1em;
+  transition:all .25s;
+  position:relative;
+  overflow:hidden;
+}
+.btn-start::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,transparent 60%,rgba(212,160,23,.15));
+  pointer-events:none;
+}
+.btn-start:hover{background:var(--navy-mid);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-start-arrow{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
+  margin-left:10px;
+  color:var(--accent);
+}
+.intro-note{
+  font-size:12px;
+  color:var(--text-light);
+  text-align:center;
+  margin-top:14px;
+  font-weight:300;
+  letter-spacing:.04em;
+}
+
+/* ── SCALE CARD ──────────────────────────────────────── */
+.sc{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  border:1px solid var(--gray-line);
+  overflow:hidden;
+  display:none;
+  box-shadow:var(--shadow-md);
+  animation:fadeUp .35s ease both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.sc.on{display:block}
+
+/* Scale header */
+.sc-hd{
+  padding:32px 40px 28px;
+  border-bottom:1px solid var(--gray-line);
+  background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%);
+  position:relative;
+  overflow:hidden;
+}
+.sc-hd::after{
+  content:'';
+  position:absolute;
+  top:-40px;right:-40px;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:rgba(212,160,23,.05);
+  pointer-events:none;
+}
+.sc-hd-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+.sc-type{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  border-radius:3px;
+  padding:3px 12px;
+  text-transform:uppercase;
+}
+.sc-type.q{background:rgba(26,82,118,.5);color:#7EC8E3;border:1px solid rgba(126,200,227,.2)}
+.sc-type.a{background:rgba(125,102,8,.5);color:#F5D06A;border:1px solid rgba(245,208,106,.2)}
+.sc-type.e{background:rgba(29,106,58,.5);color:#6FCFA0;border:1px solid rgba(111,207,160,.2)}
+.sc-type.m{background:rgba(108,52,131,.5);color:#C49EDD;border:1px solid rgba(196,158,221,.2)}
+.sc-step{
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;
+  color:rgba(255,255,255,.4);
+  font-weight:400;
+  letter-spacing:.06em;
+}
+.sc-hd h2{
+  font-family:'Noto Serif JP',serif;
+  font-size:22px;
+  font-weight:500;
+  color:var(--white);
+  letter-spacing:.05em;
+  margin-bottom:4px;
+}
+.sc-en{
+  font-family:'Cormorant Garamond',serif;
+  font-size:12px;
+  color:rgba(255,255,255,.35);
+  letter-spacing:.1em;
+  margin-bottom:16px;
+  font-style:italic;
+}
+
+/* Scale description */
+.sc-desc-friendly{
+  font-size:13px;
+  color:rgba(255,255,255,.8);
+  line-height:1.85;
+  font-weight:300;
+  margin-bottom:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.sc-def{
+  font-size:11.5px;
+  color:rgba(255,255,255,.35);
+  line-height:1.8;
+  font-weight:300;
+  letter-spacing:.02em;
+}
+
+/* Items */
+.items{padding:8px 0}
+.item{
+  padding:22px 40px;
+  border-bottom:1px solid var(--gray-line);
+  transition:background .15s;
+}
+.item:last-child{border-bottom:none}
+.item:hover{background:rgba(27,58,107,.015)}
+.item-q{
+  font-size:13.5px;
+  color:var(--text);
+  line-height:1.85;
+  margin-bottom:14px;
+  font-weight:400;
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+}
+.qno{
+  background:var(--navy);
+  color:var(--white);
+  border-radius:4px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;
+  font-weight:600;
+  padding:2px 8px;
+  flex-shrink:0;
+  margin-top:3px;
+  letter-spacing:.06em;
+}
+
+/* ── 5択ボタン（案A：大きく押しやすく） ─────────────── */
+.opts{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+}
+.opt{
+  border:1.5px solid var(--gray-line);
+  border-radius:var(--radius-md);
+  background:var(--gray-bg);
+  cursor:pointer;
+  padding:14px 8px 12px;
+  text-align:center;
+  transition:all .18s;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;
+  overflow:hidden;
+}
+.opt::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,transparent 60%,rgba(27,58,107,.04));
+  pointer-events:none;
+}
+.opt:hover{
+  border-color:var(--navy-mid);
+  background:var(--white);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-sm);
+}
+.opt.sel{
+  border-color:var(--navy);
+  background:var(--navy);
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(27,58,107,.25);
+}
+.opt.sel::before{
+  background:linear-gradient(135deg,transparent 40%,rgba(212,160,23,.12));
+}
+.opt .n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  font-weight:600;
+  display:block;
+  color:var(--navy);
+  line-height:1;
+  margin-bottom:6px;
+  transition:color .18s;
+}
+.opt.sel .n{color:var(--white)}
+.opt .lb{
+  font-size:10px;
+  display:block;
+  color:var(--text-light);
+  line-height:1.4;
+  font-weight:300;
+  letter-spacing:.03em;
+  transition:color .18s;
+}
+.opt.sel .lb{color:rgba(255,255,255,.65)}
+
+/* ── NAV ─────────────────────────────────────────────── */
+.nav{
+  padding:20px 40px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-top:1px solid var(--gray-line);
+  background:var(--gray-bg);
+}
+.ans-info{
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;
+  color:var(--text-light);
+  font-weight:400;
+  letter-spacing:.04em;
+}
+.ans-info strong{color:var(--navy);font-weight:600}
+.btn-back{
+  background:var(--white);
+  color:var(--text-mid);
+  border:1.5px solid var(--gray-line);
+  border-radius:var(--radius-sm);
+  padding:11px 22px;
+  font-family:'Noto Serif JP',serif;
+  font-size:13px;
+  font-weight:400;
+  cursor:pointer;
+  transition:all .2s;
+  letter-spacing:.04em;
+}
+.btn-back:hover{background:var(--gray-bg);border-color:var(--gray-mid)}
+.btn-next{
+  background:var(--navy);
+  color:var(--white);
+  border:none;
+  border-radius:var(--radius-sm);
+  padding:13px 32px;
+  font-family:'Noto Serif JP',serif;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .2s;
+  margin-left:auto;
+  letter-spacing:.06em;
+  position:relative;
+  overflow:hidden;
+}
+.btn-next::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,transparent 50%,rgba(212,160,23,.15));
+  pointer-events:none;
+}
+.btn-next:hover:not(:disabled){
+  background:var(--navy-mid);
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-sm);
+}
+.btn-next:disabled{
+  background:var(--gray-line);
+  color:var(--text-light);
+  cursor:not-allowed;
+}
+
+/* ── RESULT ──────────────────────────────────────────── */
+.res{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  border:1px solid var(--gray-line);
+  overflow:hidden;
+  display:none;
+  box-shadow:var(--shadow-md);
+}
+.res.on{display:block}
+.res-hero{
+  background:var(--navy-dark);
+  padding:40px 48px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.res-hero::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:240px;height:240px;border-radius:50%;
+  background:rgba(212,160,23,.05);pointer-events:none;
+}
+.res-hero h2{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--white);font-size:28px;font-weight:600;
+  margin-bottom:8px;letter-spacing:.08em;
+}
+.res-hero p{color:rgba(255,255,255,.45);font-size:13px;font-weight:300}
+.res-body{padding:40px 48px}
+
+/* セクション見出し共通 */
+.res-sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:600;color:var(--navy);
+  letter-spacing:.1em;margin-bottom:20px;
+  padding-bottom:10px;border-bottom:1px solid var(--gray-line);
+  display:flex;align-items:center;gap:10px;
+}
+.res-sec-title::before{
+  content:'';display:block;width:3px;height:18px;
+  background:var(--accent);border-radius:2px;flex-shrink:0;
+}
+
+/* ── タイプ別スコアバー ───────────────────────────── */
+.chart-section{margin-bottom:40px}
+.bar-row{margin-bottom:18px}
+.bar-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.bar-name{font-size:13px;font-weight:500;color:var(--text)}
+.bar-score{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--text-light)}
+.bar-track{height:8px;background:var(--gray-bg);border-radius:4px;overflow:hidden;border:1px solid var(--gray-line)}
+.bar-fill{height:100%;border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.bq{background:var(--quality)}.ba{background:var(--amount)}
+.be{background:var(--efficient)}.bm{background:var(--mentality)}
+
+/* ── 強みセクション ───────────────────────────────── */
+.strength-section{margin-bottom:40px}
+.strength-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.strength-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-bg);border:1px solid rgba(212,160,23,.3);
+  border-radius:var(--radius-sm);padding:8px 16px;
+}
+.strength-badge-icon{color:var(--accent);font-size:14px}
+.strength-badge-name{font-size:13px;font-weight:500;color:var(--navy)}
+.strength-badge-pct{
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;color:var(--accent);font-weight:600;
+}
+.strength-none{font-size:13px;color:var(--text-light);font-weight:300}
+
+/* ── 10スケール個別カード ─────────────────────────── */
+.scale-cards-section{margin-bottom:40px}
+.scale-card{
+  border:1px solid var(--gray-line);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  margin-bottom:14px;
+  transition:box-shadow .2s;
+}
+.scale-card:hover{box-shadow:var(--shadow-sm)}
+.scale-card-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 22px;cursor:pointer;
+  background:var(--white);
+  user-select:none;
+}
+.scale-card-hd:hover{background:var(--gray-bg)}
+.scale-card-left{display:flex;align-items:center;gap:14px}
+.scale-card-rank{
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;font-weight:600;color:var(--text-light);
+  letter-spacing:.06em;min-width:28px;
+}
+.scale-card-name{font-size:14px;font-weight:500;color:var(--text)}
+.scale-card-type{
+  font-family:'Cormorant Garamond',serif;
+  font-size:10px;font-weight:600;letter-spacing:.1em;
+  padding:2px 9px;border-radius:3px;
+}
+.sc-type-tag.q{background:var(--quality-bg);color:var(--quality)}
+.sc-type-tag.a{background:var(--amount-bg);color:var(--amount)}
+.sc-type-tag.e{background:var(--efficient-bg);color:var(--efficient)}
+.sc-type-tag.m{background:var(--mentality-bg);color:var(--mentality)}
+.scale-card-right{display:flex;align-items:center;gap:16px}
+.scale-card-pct{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:600;color:var(--navy);
+}
+.scale-lv-badge{
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;font-weight:600;letter-spacing:.08em;
+  padding:3px 12px;border-radius:10px;
+}
+.lv-high{background:#D5F5E3;color:#1D6A3A}
+.lv-mid{background:#FEF9E7;color:#7D6608}
+.lv-low{background:#FADBD8;color:#922B21}
+.scale-card-arrow{font-size:12px;color:var(--text-light);transition:transform .2s}
+.scale-card.open .scale-card-arrow{transform:rotate(180deg)}
+
+/* スケールミニバー */
+.scale-mini-bar{height:3px;background:var(--gray-line)}
+.scale-mini-fill{height:100%;transition:width 1s ease}
+
+/* スケールカード展開部 */
+.scale-card-body{
+  display:none;padding:22px 22px 24px;
+  border-top:1px solid var(--gray-line);
+  background:var(--gray-bg);
+  animation:fadeDown .25s ease;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.scale-card.open .scale-card-body{display:block}
+
+.scale-feedback{
+  font-size:13px;color:var(--text-mid);line-height:1.9;
+  font-weight:300;margin-bottom:18px;
+}
+.scale-items-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scale-item-box{border-radius:var(--radius-sm);padding:12px 14px}
+.scale-item-box.high{background:#F0FBF5;border:1px solid #A9DFBF}
+.scale-item-box.low{background:#FDF2F2;border:1px solid #F5B7B1}
+.scale-item-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:10px;font-weight:600;letter-spacing:.12em;
+  margin-bottom:6px;display:flex;align-items:center;gap:5px;
+}
+.scale-item-box.high .scale-item-label{color:#1D6A3A}
+.scale-item-box.low .scale-item-label{color:#922B21}
+.scale-item-text{font-size:12px;color:var(--text-mid);line-height:1.7;font-weight:300}
+
+/* 正確性特殊ステップ */
+.accuracy-steps{
+  margin-top:14px;
+  background:var(--white);border:1px solid var(--gray-line);
+  border-radius:var(--radius-sm);padding:14px 16px;
+}
+.accuracy-steps-title{
+  font-size:11px;font-weight:500;color:var(--navy);
+  letter-spacing:.06em;margin-bottom:10px;
+}
+.accuracy-step-list{display:flex;flex-direction:column;gap:6px}
+.accuracy-step{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12px;color:var(--text-mid);font-weight:300;
+}
+.accuracy-step-no{
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;font-weight:600;color:var(--white);
+  background:var(--navy);border-radius:50%;
+  width:18px;height:18px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+
+/* 運用判断力・土台表示 */
+.decision-roots{
+  margin-top:14px;
+  background:var(--white);border:1px solid var(--gray-line);
+  border-radius:var(--radius-sm);padding:14px 16px;
+}
+.decision-roots-title{
+  font-size:11px;font-weight:500;color:var(--navy);
+  letter-spacing:.06em;margin-bottom:10px;
+}
+.root-tags{display:flex;flex-wrap:wrap;gap:8px}
+.root-tag{
+  font-size:11px;padding:4px 12px;border-radius:4px;font-weight:400;
+}
+.root-tag.weak{background:#FADBD8;color:#922B21;border:1px solid #F5B7B1}
+.root-tag.ok{background:#D5F5E3;color:#1D6A3A;border:1px solid #A9DFBF}
+
+/* ── 優先順位セクション ───────────────────────────── */
+.priority-section{margin-bottom:40px}
+.priority-card{
+  background:var(--navy-dark);
+  border-radius:var(--radius-md);
+  padding:28px 32px;
+  position:relative;overflow:hidden;
+}
+.priority-card::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:rgba(212,160,23,.07);pointer-events:none;
+}
+.priority-eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;font-weight:600;letter-spacing:.18em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:12px;
+}
+.priority-main{
+  font-size:18px;font-weight:500;color:var(--white);
+  line-height:1.6;margin-bottom:16px;
+}
+.priority-main strong{color:var(--accent)}
+.priority-reason{
+  font-size:13px;color:rgba(255,255,255,.55);
+  line-height:1.85;font-weight:300;
+}
+.priority-steps{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;
+}
+.priority-step{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:4px;padding:6px 12px;
+}
+.priority-step-no{
+  font-family:'Cormorant Garamond',serif;
+  font-size:11px;color:var(--accent);font-weight:600;
+}
+.priority-step-name{font-size:12px;color:rgba(255,255,255,.7);font-weight:300}
+.priority-step-arrow{font-size:10px;color:rgba(255,255,255,.3)}
+
+/* ── 担当者メモ欄 ─────────────────────────────────── */
+.memo-section{margin-bottom:40px}
+.memo-label{
+  font-size:12px;color:var(--text-light);font-weight:300;
+  letter-spacing:.04em;margin-bottom:10px;
+}
+.memo-textarea{
+  width:100%;min-height:120px;
+  border:1.5px solid var(--gray-line);border-radius:var(--radius-md);
+  padding:16px 18px;
+  font-family:'Noto Serif JP',serif;font-size:13px;
+  color:var(--text);line-height:1.8;font-weight:300;
+  resize:vertical;transition:border-color .2s;
+  background:var(--white);
+}
+.memo-textarea:focus{outline:none;border-color:var(--navy)}
+.memo-textarea::placeholder{color:var(--text-light)}
+
+/* ── PDF・再診断ボタン ────────────────────────────── */
+.res-actions{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:24px;border-top:1px solid var(--gray-line);
+}
+.btn-pdf{
+  background:var(--navy);color:var(--white);border:none;
+  border-radius:var(--radius-sm);padding:14px 32px;
+  font-family:'Noto Serif JP',serif;font-size:13px;font-weight:500;
+  cursor:pointer;letter-spacing:.06em;transition:all .2s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-pdf:hover{background:var(--navy-mid);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.btn-retry{
+  background:none;border:1.5px solid var(--gray-line);color:var(--text-light);
+  border-radius:var(--radius-sm);padding:11px 24px;
+  font-family:'Noto Serif JP',serif;font-size:13px;
+  cursor:pointer;transition:all .2s;letter-spacing:.04em;
+}
+.btn-retry:hover{border-color:var(--navy);color:var(--navy)}
+
+/* ── お名前入力 ───────────────────────────────────── */
+.name-input-wrap{
+  margin-bottom:20px;
+}
+.name-input-label{
+  font-size:12px;color:var(--text-light);font-weight:300;
+  letter-spacing:.06em;margin-bottom:8px;display:block;
+}
+.name-input{
+  width:100%;border:1.5px solid var(--gray-line);
+  border-radius:var(--radius-md);padding:13px 18px;
+  font-family:'Noto Serif JP',serif;font-size:15px;
+  color:var(--text);font-weight:400;
+  transition:border-color .2s;background:var(--white);
+}
+.name-input:focus{outline:none;border-color:var(--navy)}
+.name-input::placeholder{color:var(--text-light);font-weight:300;font-size:14px}
+
+/* ── 前回データクリアボタン ───────────────────────── */
+.clear-wrap{
+  text-align:center;margin-top:16px;
+}
+.btn-clear{
+  background:none;border:none;
+  color:var(--text-light);font-family:'Noto Serif JP',serif;
+  font-size:11px;font-weight:300;letter-spacing:.06em;
+  cursor:pointer;text-decoration:underline;
+  text-underline-offset:3px;padding:4px 8px;
+  transition:color .2s;
+}
+.btn-clear:hover{color:var(--text-mid)}
+
+/* ── 結果ヘッダーのお名前 ─────────────────────────── */
+.res-hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;color:var(--accent);
+  letter-spacing:.1em;margin-bottom:10px;font-weight:400;
+}
+
+/* ── 印刷用CSS ────────────────────────────────────── */
+@media print{
+  .hd,.pg-wrap,.sc,.btn-pdf,.btn-retry,.res-actions{display:none!important}
+  .res{display:block!important;box-shadow:none;border:none}
+  .res-body{padding:20px}
+  .scale-card-body{display:block!important}
+  .scale-card-arrow{display:none}
+  body{background:white}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-inner">
+    <div class="hd-logo">
+      <div class="hd-logo-en">MEDICAL<span>DIG</span></div>
+      <div class="hd-logo-ja">医学部専門個別指導</div>
+    </div>
+    <div class="hd-badge">Noncognitive Assessment</div>
+  </div>
+</header>
+
+<div class="pg-wrap" id="pgWrap">
+  <div class="pg-inner">
+    <div class="pg-meta">
+      <span class="pg-label" id="pgLabel">Scale 1 / 10</span>
+      <span class="pg-pct" id="pgPct">10%</span>
+    </div>
+    <div class="pg-track"><div class="pg-fill" id="pgFill"></div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div class="intro" id="introCard">
+    <div class="intro-hero">
+      <div class="intro-eyebrow">Noncognitive Ability Assessment</div>
+      <h1>頑張っているのに伸びない——<br>その理由が、<em>数字</em>でわかる。</h1>
+      <p>MEDICALDIGが独自開発した 10スケール・110問の非認知能力診断<br>学習の土台を可視化し、あなたに合った指導の起点をつくります。</p>
+    </div>
+    <div class="intro-body">
+      <p>成績が伸び悩む背景には、勉強量でも参考書でもなく、<strong>学習の土台となる非認知能力</strong>の課題が潜んでいます。</p>
+      <p>この診断では「やり抜く力」「解像度」「目的思考力」など10の能力を可視化し、あなたの学習特性を分析します。</p>
+      <div class="intro-divider"></div>
+      <div class="intro-stats">
+        <div class="stat">
+          <span class="stat-num">10</span>
+          <span class="stat-label">診断スケール</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">110</span>
+          <span class="stat-label">チェック項目</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">15<span class="stat-unit">分</span></span>
+          <span class="stat-label">所要時間</span>
+        </div>
+      </div>
+      <div class="name-input-wrap">
+        <label class="name-input-label" for="nameInput">生徒のお名前</label>
+        <input class="name-input" id="nameInput" type="text" placeholder="例：山田 太郎" autocomplete="off" onkeydown="if(event.key==='Enter')event.preventDefault()">
+      </div>
+      <button class="btn-start" onclick="startDx()">
+        診断をはじめる<span class="btn-start-arrow">→</span>
+      </button>
+      <p class="intro-note">各項目を「1：全くない ～ 5：とてもある」の5段階で回答してください</p>
+      <div class="clear-wrap">
+        <button class="btn-clear" onclick="clearData()">前回の入力データをクリアする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCALE CARDS -->
+  <div id="scaleWrap"></div>
+
+  <!-- RESULT -->
+  <div class="res" id="resCard">
+    <div class="res-hero">
+      <div class="res-hero-name" id="resName"></div>
+      <h2>Diagnostic Results</h2>
+      <p>10スケール・110問の回答をもとに非認知能力を分析しました</p>
+    </div>
+    <div class="res-body">
+      <!-- ① タイプ別スコア -->
+      <div class="chart-section">
+        <div class="res-sec-title">タイプ別スコア</div>
+        <div id="chartArea"></div>
+      </div>
+      <!-- ② 強みの承認 -->
+      <div class="strength-section">
+        <div class="res-sec-title">すでに備わっている強み</div>
+        <div id="strengthArea"></div>
+      </div>
+      <!-- ③ 10スケール個別フィードバック -->
+      <div class="scale-cards-section">
+        <div class="res-sec-title">10スケール 個別フィードバック</div>
+        <div id="scaleCardsArea"></div>
+      </div>
+      <!-- ④ 優先順位 -->
+      <div class="priority-section">
+        <div class="res-sec-title">今取り組むべき最優先スケール</div>
+        <div id="priorityArea"></div>
+      </div>
+      <!-- ⑤ 担当者メモ -->
+      <div class="memo-section">
+        <div class="res-sec-title">体験授業 アドバイスメモ</div>
+        <div class="memo-label">このメモはPDFに出力されます。体験授業の方針・指導アドバイスを記録してください。</div>
+        <textarea class="memo-textarea" id="memoArea" placeholder="例：解像度が最優先課題。体験授業では「この問題で何が問われているか？」を最初に確認する形式で進める。言語能力の土台も並行して強化する方針で。"></textarea>
+      </div>
+      <!-- ⑥ アクション -->
+      <div class="res-actions">
+        <button class="btn-pdf" onclick="printRes()">
+          <span>⬇</span> PDF出力・印刷
+        </button>
+        <button class="btn-retry" onclick="retryDx()">もう一度診断する</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── スケール説明文（生徒向け）────────────────────────────────
+const SCALE_DESC = {
+  language:    'このスケールは「言葉を正確に使いこなす力」を測ります。たとえば問題文を読んだとき、難しい言葉でも意味を正確につかんで解答に活かせるかどうかです。',
+  conceptual:  'このスケールは「知識の本質を見抜き、具体と抽象を自在に行き来する力」を測ります。公式や解法を丸暗記するのではなく、複数の問題に共通する構造を見抜き、概念として理解できているかどうかです。',
+  resolution:  'このスケールは「物事の粒度を細かく・多角的に捉える力」を測ります。「数学が苦手」で終わらず「図形の証明問題で条件の読み取りができていない」のように、自分の課題をピンポイントで言語化できるかどうかです。',
+  accuracy:    'このスケールは「同じミスを繰り返さない力」を測ります。ケアレスミスをなくすだけでなく、自分がどんなミスをしやすいかをパターンとして把握して対策できているかどうかです。',
+  decision:    'このスケールは「初めて見る問題でも試行錯誤して正解に辿り着く力」を測ります。言語能力・概念化力・解像度・挑戦の4つを総合的に使いこなせているかどうかです。',
+  grit:        'このスケールは「自分で決めたことを最後まで続ける力」を測ります。気分が乗らない日でも、誘惑があっても、決めた計画を実行し続けられるかどうかです。',
+  tryerror:    'このスケールは「わからない問題にも諦めずに挑み続ける力」を測ります。解き方がわからなくても勇気を持って取り組み、違うアプローチを試し続けられるかどうかです。',
+  goalthink:   'このスケールは「なんのために勉強するかを常に意識して行動できる力」を測ります。やみくもに勉強するのではなく、目標から逆算して今やるべきことを判断できているかどうかです。',
+  selfesteem:  'このスケールは「自分の存在を肯定的に受け止められる力」を測ります。テストの点数や他人の評価に左右されず、自分には価値があると思えているかどうかです。',
+  selfefficacy:'このスケールは「自分はやればできるという自分への信頼」を測ります。難しい問題や厳しい状況でも「自分の行動が成果につながる」と信じて取り組めているかどうかです。',
+};
+
+const SCALES=[
+  {id:'conceptual',type:'q',tLabel:'Quality — 学習の質',name:'概念化力',en:'Conceptual Skill Scale',
+   def:'具体事象を抽象化・概念化し、また抽象・概念を具体化する力。公式や解法の「なぜ」を理解し応用できるか。',
+   items:['覚えた公式や解法を、初めて見る問題に当てはめて使うことができる','複数の問題に取り組んだ後、それらに共通する法則やパターンを自ら見つけ出せる','新しい問題に向き合うとき、解答に不要な情報を正確に除外して本質を取り出せる','問題文を読んだ瞬間に、どの解法を使うべきか素早く思いつくことができる','複数の知識の共通点や法則を活用して、効率よく暗記する工夫ができている','異なる科目で学んだことの間に、共通する考え方や構造を見つけるのが得意だ','抽象的な定理・公式の「なぜそうなるか」という理屈を自分の言葉で説明できる','一度理解した概念を、別の分野や問題に応用して考えることが自然にできる','解法の手順を覚えるだけでなく、その論理の流れまで理解したうえで定着させている','問題演習の際、「この問題はあの概念と同じ構造だ」と気づく瞬間がよくある','暗記に頼るのではなく、概念の理解から答えを導き出すことを意識している']},
+  {id:'language',type:'q',tLabel:'Quality — 学習の質',name:'言語能力',en:'Language Skill Scale',
+   def:'ある概念を表す言葉・記号を正確に扱う力。「記号→概念」「概念→記号」の双方向変換ができるか。',
+   items:['問題文の難しい言葉を、自分がイメージしやすい言葉に正確に言い換えられる','前後の文脈から、言葉の正確な意味や問題全体の流れを正しく推測できる','志望校の問題文から、解答に必要な知識や公式を素早く引き出せる','合格に必要なレベルの専門用語・単語を十分に身につけている','自分が理解した内容を、相手に伝わる言葉や図に変換して説明できる','教科書の「太字キーワード」の定義を、自分の言葉でスラスラ説明できる','人に説明するとき、相手のレベルに合わせて適切な例え話を交えることができる','解答を書く際、自分の思考の流れを論理的に・過不足なく言語化できる','知らない単語が出てきても、文脈から意味を推測して読み進めることができる','難しい概念ほど、シンプルな言葉で説明し直す習慣がある','自分の考えや理解を「書く・話す」ことで整理・確認するようにしている']},
+  {id:'accuracy',type:'q',tLabel:'Quality — 学習の質',name:'正確性',en:'Accuracy Scale',
+   def:'いついかなる場合でも、同じ操作を再現性をもって実行する力。ミスをしない・繰り返さないための意識と習慣。',
+   items:['自分がどんなミスをしやすいか、パターンとして具体的に把握している','一度したミスを二度と繰り返さないと強く意識して取り組んでいる','ミスをした際に、間違えた根本的な原因を自分で突き止めようとしている','表面的な理由だけでなく、思考のどこに問題があったかを徹底的に分析できる','ミスを防ぐための具体的な対策を立て、それを継続して実行できている','単純な計算・漢字ミスと、理解不足によるミスを明確に区別して記録している','テストの見直しで、あらかじめ決めた自分の「チェックポイント」に沿って確認する','解き終わった直後に、自分の解答が間違っているかもしれないと立ち止まって疑える','立てた対策を何度も繰り返し実行し、いつでも確実にミスを防げる状態を目指している','ミスの記録を見返して、自分の弱点傾向を定期的に振り返っている','正解していた問題でも、解法や記述が本当に正しかったか確認するクセがある']},
+  {id:'resolution',type:'q',tLabel:'Quality — 学習の質',name:'解像度',en:'Resolution Scale',
+   def:'物事に対して「深さ」「広さ」「構造化」「時間」の4視点で整理できる力。課題の本質を細分化し、優先順位をつける力。',
+   items:['苦手科目について「数学が苦手」ではなく「図形証明が苦手」のように細分化して言語化できる','学習がうまくいかないとき、表面的な理由だけでなく根本的な原因まで深く探ることができる','課題を解決する方法を考えるとき、一つのやり方にとらわれず複数の視点から解決策を挙げられる','複数の原因がある場合、それぞれの繋がりや最も影響の大きい原因を整理して優先順位をつけられる','原因と結果の繋がりや、物事が解決するまでの手順を順序立てて正確に理解できている','復習する際、解説の「どの行からどの行への論理展開」が分からなかったかをピンポイントで特定できる','教科ごとの勉強時間の配分を決める際、得意・不得意の度合いを客観的に考慮できる','問題の原因を分析する際、「なぜ？」を少なくとも3回以上掘り下げる習慣がある','自分の理解が「なんとなく分かる」レベルで止まらないよう、常に明確化を意識している','課題を細分化して考えることで、どこから手をつければよいかが明確になることが多い','自分の思考や学習状況を、定期的に客観的な視点で振り返ることができる']},
+  {id:'decision',type:'q',tLabel:'Quality — 学習の質',name:'運用判断力',en:'Decision Scale',
+   def:'言語能力×概念化力×解像度×挑戦を統合し、試行錯誤のうえで正解に辿り着く総合的な判断力。',
+   items:['問題文を注意深く読み取り、出題者の意図や解答の条件を正確に把握できる','解き方に迷う問題でも、自分の知識を引き出して最初のステップを踏み出せる','一つの問題に対して、正解に繋がりそうな複数の異なる解き方を思い浮かべられる','複数の解き方の中から、最も速く確実に正解に辿り着く方法を選べる','最初の解き方で行き詰まった場合、別の解き方に柔軟に切り替えることができる','様々な試行錯誤を重ねた末に、正解まで辿り着く粘り強さがある','問題文にアンダーラインや印をつけながら、条件の読み飛ばしを防ぐ工夫をしている','一つの解法で2〜3分考えて手が動かなければ、すぐに別の解法に切り替えられる','初見の問題でも、既知の類似パターンに当てはめられないかまず考える習慣がある','試験本番で難問が続いても、解ける問題を確実に取るという判断を冷静にできる','解答の方針を立てる前に、問題全体をざっと俯瞰してから取り組む習慣がある']},
+  {id:'grit',type:'a',tLabel:'Amount — 学習の量',name:'やり抜く力',en:'Grit Scale',
+   def:'自分で決めたことを継続して守り続ける力。誘惑や困難に屈せず、やり遂げるための習慣と意志。',
+   items:['途中で新しい参考書に目移りせず、今使っている教材をやり切ることができる','挫折してもすぐに諦めず、立ち直って取り組み続けることができる','目標を設定したあと、他の方法や目標に揺らがずに取り組み続けられる','達成まで何ヶ月もかかることでも、集中を切らさず取り組み続けられる','一度始めたことは、途中でやめずに必ずやり遂げる','勤勉に、粘り強く取り組み続けることができる','気分が乗らない日でも、「最低限これだけはやる」というルーティンを実行できる','長時間の学習で集中が切れる前に、適切な小休憩を取るようコントロールできる','周囲の友人が遊んでいても、自分が決めた学習計画を優先して行動できる','単調な暗記作業でも、工夫して飽きずに続けることができる','体調不良などで計画が遅れた際、別の日でリカバリーするスケジュールを立て直せる','自分の集中力が最も高まる時間帯を把握し、そこに最も重要な課題を配置できる']},
+  {id:'tryerror',type:'e',tLabel:'Efficient — 学習の効率',name:'挑戦',en:'Try & Error Scale',
+   def:'即時的に解法がわからない問題に、①勇気・②粘り強さ・③試行の変化、の3視点で挑み続けられる力。',
+   items:['初めて見る難しそうな問題でも、恐れずまず自分の知識で解き始めることができる','困難な問題でも解決できると信じて、様々な方法で何度も挑戦し続けられる','一度間違えた問題に再挑戦するとき、前回と異なる視点から考え直せる','指導者に全手順を教えてもらわなくても、自ら困難な問題に挑戦できる','新しい解き方を教わったとき、素直に取り入れて試してみることができる','解き方が全く分からない問題でも、まず解説を読んで基本的な理屈から理解しようとする','解説を読んでも分からない問題は、そのまま放置せず必ず質問しに行ける','模試やテストで新しい解法や時間配分の戦略をあえて試してみることがある','一度間違えた問題は、期間を空けてもう一度自力で解けるか必ず再挑戦する','自分の現状の偏差値より高い目標でも、到達するためのプロセスを論理的に考えられる','失敗や間違いを「成長のためのデータ」として前向きに受け止めることができる']},
+  {id:'goalthink',type:'e',tLabel:'Efficient — 学習の効率',name:'目的思考力',en:'Goal-Oriented Thinking Scale',
+   def:'行動の際に目的を考え、「目的→行動」「行動→目的」の双方向で妥当性を確認しながら逆算思考できる力。',
+   items:['勉強に取り組む際、何のために学習するのか自分で具体的な目標を決めることができる','常に目標を意識しながら日々の学習に取り組むことが当たり前になっている','目標達成のために、現在の自分に不足している行動を客観的に見つけ出せる','やるべき複数の課題の中で、どれを最優先すべきか正しく順位をつけられる','今は優先しなくてよい学習内容を適切に判断し、後回しにすることができる','志望校の過去問傾向を分析したうえで、今やるべき勉強を取捨選択できている','「なんとなく不安だから」という理由で、不必要な参考書や教材に手を出さない','毎回の授業やテスト前に「今日はこれができるようになる」という具体的な目標を立てる','勉強のやり方が目的達成に繋がっていないと感じたら、先生や友人に相談して修正できる','日々の学習行動が「志望校合格」という大目標と繋がっているかを常に確認している','短期・中期・長期の目標を区別して立て、それぞれの達成状況を定期的に確認している']},
+  {id:'selfesteem',type:'m',tLabel:'Mentality — メンタリティ',name:'自己肯定感',en:'Self-Esteem Scale',
+   def:'外部の出来事に左右されず、自分が存在することへの価値実感と肯定的な感情を安定して保てる力。',
+   items:['他人の目を必要以上に気にせず、自分のペースで行動できる','失敗しても過度に落ち込まず、前を向いて取り組み続けられる','自分の意見や考えをはっきりと言葉にして伝えることができる','批判やダメ出しをされても、感情的にならず冷静に受け止められる','自分には良いところがあると、心から思うことができる','他人と成績を比較して落ち込むより、過去の自分と比べて成長に目を向けている','勉強への不安が学習効率を大きく低下させることが少ない','先生や親から厳しいフィードバックを受けても、アドバイスとして受け入れられる','うまくいったとき、「まぐれ」と思わず自分の努力と工夫のおかげだと認められる','目標達成のために、自分にどんなサポートが必要かを素直に言語化して周囲に頼れる','今の自分の状態（強み・弱み）を、ありのままに受け入れることができる']},
+  {id:'selfefficacy',type:'m',tLabel:'Mentality — メンタリティ',name:'自己効力感',en:'General Self-Efficacy Scale',
+   def:'様々な壁に対して「自分の行動が成果に繋がる」「自分はやればできる」という自己への信頼感。',
+   items:['失敗した経験を次への学びに変えることができる','自分の力で未来を切り開いていけると信じている','自分の長所を複数、具体的に挙げることができる','難しい状況に直面しても、積極的に挑戦しようとする気持ちがある','想定外の事態が起きても、うまく対処できると思える','今の実力では解けない課題でも、努力すれば必ずできるようになると信じて取り組める','すでに解ける問題でも、油断せず自信を持って確実に取り組むことができる','周囲から難しいと言われる目標でも、自分なりの方法を見つけ出して取り組める','模試の判定が悪くても「今の課題が明確になった」とポジティブに捉えられる','テスト本番で分からない問題が続いても、パニックにならず解ける問題に集中できる','極度のプレッシャーがかかる本番でも、普段通りのパフォーマンスを発揮できる自信がある']}
+];
+
+const TYPES={
+  q:{label:'Quality — 学習の質',    ids:['conceptual','language','accuracy','resolution','decision'],bar:'bq',cls:'q'},
+  a:{label:'Amount — 学習の量',     ids:['grit'],                                                    bar:'ba',cls:'a'},
+  e:{label:'Efficient — 学習の効率',ids:['tryerror','goalthink'],                                    bar:'be',cls:'e'},
+  m:{label:'Mentality — メンタリティ',ids:['selfesteem','selfefficacy'],                             bar:'bm',cls:'m'}
+};
+
+let ans={},cur=0;
+
+function build(){
+  const w=document.getElementById('scaleWrap');
+  SCALES.forEach((sc,i)=>{
+    const d=document.createElement('div');
+    d.className='sc';d.id='sc-'+i;
+    const items=sc.items.map((q,qi)=>`
+      <div class="item">
+        <div class="item-q"><span class="qno">${qi+1}</span>${q}</div>
+        <div class="opts">
+          ${[1,2,3,4,5].map(v=>`
+            <button class="opt" onclick="pick(${i},${qi},${v},this)">
+              <span class="n">${v}</span>
+              <span class="lb">${['全くない','あまりない','どちらでも','ややある','とてもある'][v-1]}</span>
+            </button>`).join('')}
+        </div>
+      </div>`).join('');
+    d.innerHTML=`
+      <div class="sc-hd">
+        <div class="sc-hd-top">
+          <span class="sc-type ${sc.type}">${sc.tLabel}</span>
+          <span class="sc-step">${i+1} / ${SCALES.length}</span>
+        </div>
+        <h2>${sc.name}</h2>
+        <div class="sc-en">${sc.en}</div>
+        <div class="sc-desc-friendly">${SCALE_DESC[sc.id]}</div>
+        <div class="sc-def">${sc.def}</div>
+      </div>
+      <div class="items">${items}</div>
+      <div class="nav">
+        <span class="ans-info" id="ai-${i}"><strong>0</strong> / ${sc.items.length} 回答済み</span>
+        ${i>0?`<button class="btn-back" onclick="goBack()">← 戻る</button>`:''}
+        <button class="btn-next" id="bn-${i}" onclick="goNext(${i})" disabled>
+          ${i<SCALES.length-1?'次のスケールへ →':'結果を見る →'}
+        </button>
+      </div>`;
+    w.appendChild(d);
+  });
+}
+
+function pick(si,qi,val,btn){
+  if(!ans[si])ans[si]={};
+  ans[si][qi]=val;
+  btn.closest('.opts').querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  const total=SCALES[si].items.length;
+  const done=Object.keys(ans[si]).length;
+  const ai=document.getElementById('ai-'+si);
+  ai.innerHTML=`<strong>${done}</strong> / ${total} 回答済み`;
+  document.getElementById('bn-'+si).disabled=done<total;
+  // localStorage保存
+  try{localStorage.setItem('mdg_answers',JSON.stringify(ans));}catch(e){}
+}
+
+function startDx(){
+  document.getElementById('introCard').style.display='none';
+  document.getElementById('pgWrap').style.display='block';
+  show(0);
+}
+
+function show(i){
+  document.querySelectorAll('.sc').forEach(c=>c.classList.remove('on'));
+  document.getElementById('sc-'+i).classList.add('on');
+  cur=i;
+  const pct=Math.round(((i+1)/SCALES.length)*100);
+  document.getElementById('pgFill').style.width=pct+'%';
+  document.getElementById('pgLabel').textContent=`Scale ${i+1} / ${SCALES.length}`;
+  document.getElementById('pgPct').textContent=pct+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goNext(i){
+  if(i<SCALES.length-1){show(i+1);}else{showRes();}
+}
+function goBack(){if(cur>0)show(cur-1);}
+
+// ── 10スケール個別フィードバック文言 ─────────────────────
+const SCALE_MSG={
+  language:{
+    high:'言葉を正確につかむ力が、しっかり備わっていることが確認できました。問題文を読んだとき、難しい表現でも意味をきちんと取れているということは、すべての学習の入口が開いている状態です。この力があるからこそ、概念化力や解像度といった上位の力も伸びやすくなります。今の強みを活かして、さらに深い理解へ進んでいきましょう。',
+    mid:'言葉の意味を正確につかむ力に、まだ伸びる余地があります。言語能力はすべての非認知能力の土台です。たとえば問題文の中に知らない表現があったとき、なんとなく読み飛ばしてしまうことはありませんか？ここを丁寧に鍛えることで、解像度や運用判断力といった力も一緒に引き上がってきます。',
+    low:'言葉を正確につかむ力が、今の学習の壁になっている可能性があります。これは決して努力不足ではありません。言語能力は意識して鍛えた経験がないと、なかなか育たない力です。でも裏を返せば、ここを鍛えることで他のすべての力が一気に動き始めます。まず一緒にここから取り組んでいきましょう。'
+  },
+  conceptual:{
+    high:'複数の知識や問題から共通する本質を見抜き、自分の言葉で概念として捉え直す力が、しっかり備わっていることが確認できました。「この問題とあの問題は同じ構造だ」と気づけること、そして抽象的な定理や公式を具体的な問題に落とし込めること——この双方向の変換ができているということです。解像度や運用判断力をさらに高められる状態です。',
+    mid:'知識から共通する本質を見抜く力に、まだ伸びる余地があります。公式や解法は覚えているのに、少し形が変わった問題になると手が止まってしまうことはありませんか？それは「具体」と「概念」の間をまだ自由に行き来できていないサインです。ここを鍛えることで、覚えた知識が本当の意味で自分の武器になっていきます。',
+    low:'知識から本質を抽象化する力が、今の学習の壁になっている可能性があります。これは努力が足りないのではなく、「覚える」から「概念として理解する」へのシフトをまだ経験していないということです。この壁を越えると、ひとつ学んだことが複数の問題に応用できるようになり、勉強の効率が大きく変わります。まず一緒にここから取り組んでいきましょう。'
+  },
+  resolution:{
+    high:'物事を多角的・多層的に捉える力が、しっかり備わっていることが確認できました。同じ問題文を読んでも、そこから引き出せる情報量は人によって大きく異なります。あなたはその情報量が豊富な状態です。言語能力・概念化力という土台の上に解像度が乗っているからこそ、問題の本質を素早く見抜き、適切なアプローチを選べるようになっています。',
+    mid:'物事を多角的に捉える力に、まだ伸びる余地があります。たとえば同じ問題文を見ても、そこから読み取れる情報量は人によって全然違います。語彙・概念・背景知識が増えるほど、同じ情報からより多くの意味を引き出せるようになります。「なんとなくわかる」から「構造としてわかる」へ——その一歩を一緒に踏み出しましょう。',
+    low:'物事の粒度を細かく捉える力が、今の学習の壁になっている可能性があります。これは努力が足りないのではなく、同じものを見たときに引き出せる視点の数がまだ少ない状態です。視点は知識と経験が増えるほど豊かになります。言語能力・概念化力という土台を一緒に固めることで、解像度は必ず上がっていきます。まずそこから始めましょう。'
+  },
+  accuracy:{
+    high:'同じミスを繰り返さない力が、しっかり備わっていることが確認できました。ミスをなくすためには、「気をつける」だけでは不十分です。自分がどんなミスをしやすいかをパターンとして把握し、根本的な原因まで掘り下げて対策を立てる——その一連のプロセスがしっかり機能しています。この力は、実力が点数に正確に反映される土台になります。',
+    mid:'同じミスを繰り返さない力に、まだ伸びる余地があります。「気をつけます」と言いながら同じミスが続いてしまうことはありませんか？それは意志の問題ではなく、ミスの根本的な原因がまだ特定できていないサインです。正確性は「自覚→原因把握→対策→定着」という手順を踏むことで、着実に改善できる力です。一緒にその手順を整理していきましょう。',
+    low:'同じミスを繰り返さない力が、今の学習の壁になっている可能性があります。これは努力が足りないのではなく、ミスに向き合う手順をまだ経験していないということです。正確性の改善には順番があります。まず自分のミスのパターンを自覚すること、次にその原因を深く掘り下げること——この最初の2ステップができると、対策が一気に具体的になります。焦らず一緒に取り組んでいきましょう。'
+  },
+  decision:{
+    high:'言語能力・概念化力・解像度・挑戦という4つの力を総合的に使いこなせていることが確認できました。初めて見る問題でも、問題文から情報を正確に読み取り、解法の糸口を見つけ、試行錯誤しながら正解に辿り着ける状態です。この力は一朝一夕では身につきません。土台となる力をしっかり積み上げてきた証です。',
+    mid:'初めて見る問題で試行錯誤しながら正解に辿り着く力に、まだ伸びる余地があります。運用判断力は言語能力・概念化力・解像度・挑戦という4つの力の掛け算です。どれかひとつが弱いと、全体に影響します。土台となるスケールにまだ伸びしろがありますので、そこを一緒に鍛えることで運用判断力は自然と引き上がってきます。',
+    low:'初めて見る問題に対して試行錯誤する力が、今の学習の壁になっている可能性があります。ただ運用判断力は、それ自体を直接鍛えることができない力です。言語能力・概念化力・解像度・挑戦という土台が整うことで、自然と発揮されるようになります。まず土台から一緒に固めていきましょう。その積み上げが、必ずここに反映されてきます。'
+  },
+  grit:{
+    high:'自分で決めたことを最後まで続ける力が、しっかり備わっていることが確認できました。勉強において、やる気や気分は波があって当然です。それでも決めたことを実行し続けられるということは、努力を結果に変えるための最も重要な土台のひとつが整っているということです。この力があるからこそ、学習の質や効率を高める取り組みが着実に積み上がっていきます。',
+    mid:'自分で決めたことを続ける力に、まだ伸びる余地があります。計画を立てても途中で崩れてしまうことはありませんか？それは意志が弱いのではなく、続けるための仕組みがまだ整っていないサインです。やり抜く力は、目的思考力や自己効力感と深く関係しています。「なぜやるのか」が明確になると、続ける力は自然と強くなっていきます。',
+    low:'自分で決めたことを続ける力が、今の学習の壁になっている可能性があります。これは意志の問題ではありません。人のやる気は本来波があるものです。大切なのは、やる気に頼らずに続けられる仕組みを作ること。目的が明確になり、小さな成功体験が積み重なると、やり抜く力は着実に育っていきます。一緒に仕組みから整えていきましょう。'
+  },
+  tryerror:{
+    high:'わからない問題にも諦めずに挑み続ける力が、しっかり備わっていることが確認できました。解き方がわからない問題に直面したとき、勇気を持って取り組み、うまくいかなければ別のアプローチを試せるということです。この力は運用判断力の重要な土台でもあります。試行錯誤を恐れない姿勢が、難問を解ける力へと直結していきます。',
+    mid:'わからない問題に対して試行錯誤し続ける力に、まだ伸びる余地があります。解き方がすぐに浮かばない問題で、手が止まってしまうことはありませんか？それは諦めが早いのではなく、「違うアプローチを試す」という経験がまだ少ないサインです。失敗も含めた試行錯誤のひとつひとつが、解ける問題を増やしていきます。',
+    low:'わからない問題に踏み込む力が、今の学習の壁になっている可能性があります。これは勇気がないのではなく、「わからなくても取り組んでいい」という経験がまだ少ないということです。挑戦は①勇気を持って取り組む、②諦めずに続ける、③前回と違うアプローチを試す——この3つで育っていきます。まず一緒に、小さな挑戦から始めていきましょう。'
+  },
+  goalthink:{
+    high:'行動の目的を常に意識しながら動ける力が、しっかり備わっていることが確認できました。「なんのためにこれをやるのか」を自分に問いかけながら学習できているということは、努力の方向性がブレないということです。目標から逆算して今やるべきことを判断できるこの力は、限られた時間で最大の成果を出すための核心です。',
+    mid:'行動の目的を意識しながら動く力に、まだ伸びる余地があります。なんとなく不安だから参考書を増やしてしまったり、とりあえず勉強時間を増やしてみたりすることはありませんか？それは目的から行動を逆算する習慣がまだ定着していないサインです。「今これをやる理由」が明確になると、同じ時間でも成果が大きく変わってきます。',
+    low:'行動の目的を意識して動く力が、今の学習の壁になっている可能性があります。これは努力が足りないのではなく、目標と行動をつなげる習慣をまだ経験していないということです。目的思考力が育つと、何をやるべきか・何をやらなくていいかの判断が明確になります。まず「志望校合格」という大目標から、今週やるべきことを一緒に逆算してみましょう。'
+  },
+  selfesteem:{
+    high:'外部の評価に左右されず、自分の存在を肯定的に受け止める力が、しっかり備わっていることが確認できました。テストの点数が悪くても、先生から厳しいフィードバックをもらっても、自分という存在の価値がぶれない状態です。この安定感が、やり抜く力や挑戦する力を支える土台になっています。医学部受験という長い戦いで大きな武器になります。',
+    mid:'自分の存在を肯定的に受け止める力に、まだ伸びる余地があります。テストの結果や他人との比較で気持ちが大きく揺れてしまうことはありませんか？それは自己肯定感が外部の出来事に影響されやすい状態のサインです。小さな成功体験の積み重ねと、自分の努力を正当に認める習慣で育っていきます。MEDICALDIGでは学習の成果を一緒に確認しながら、この力を支えていきます。',
+    low:'自分の存在を肯定的に受け止める力が、今の学習に影響している可能性があります。これはあなたの弱さではありません。頑張っても結果が出ない経験が続くと、自己肯定感は自然と下がっていくものです。でも裏を返せば、努力が結果につながる経験が積み重なれば、必ず回復していきます。学習の土台を一緒に整えることが、この力を取り戻す一番の近道です。'
+  },
+  selfefficacy:{
+    high:'自分の行動が成果につながるという自分への信頼が、しっかり備わっていることが確認できました。難しい問題や厳しい状況でも「自分はやればできる」と思えているということは、挑戦する力ややり抜く力を最大限に発揮できる状態です。この自己効力感は、過去の努力と成功体験が積み重なって育つものです。今の自分を信じて、さらに高いところへ進んでいきましょう。',
+    mid:'自分の行動が成果につながるという自分への信頼に、まだ伸びる余地があります。頑張っても結果が出ないと「どうせやっても無理かも」と感じてしまうことはありませんか？それは自己効力感が下がっているサインです。まず確実に成果が出る取り組みから始めて、その成功体験を一緒に積み重ねていきましょう。',
+    low:'自分の行動が成果につながるという感覚が、今の学習の壁になっている可能性があります。これはあなたの能力の問題ではありません。努力の方向性が合っていなかったり、成果が見えにくい勉強法を続けてきたりすると、自己効力感は自然と下がっていくものです。MEDICALDIGでは、あなたの非認知能力の特性に合わせた学習アプローチで、まず「できた」という感覚を一緒に作っていきます。'
+  }
+};
+
+// タイプカラー
+const TYPE_COLORS={q:'var(--quality)',a:'var(--amount)',e:'var(--efficient)',m:'var(--mentality)'};
+const TYPE_BAR={q:'bq',a:'ba',e:'be',m:'bm'};
+
+function showRes(){
+  document.querySelectorAll('.sc').forEach(c=>c.classList.remove('on'));
+  document.getElementById('pgFill').style.width='100%';
+  document.getElementById('pgLabel').textContent='Complete';
+  document.getElementById('pgPct').textContent='100%';
+
+  // ── 全スケールのスコアを計算 ────────────────────────────
+  const scaleScores=SCALES.map((sc,i)=>{
+    const responses=ans[i]||{};
+    const total=Object.values(responses).reduce((a,b)=>a+b,0);
+    const max=sc.items.length*5;
+    const pct=max>0?Math.round((total/max)*100):0;
+    const lv=pct>=70?'high':pct>=50?'mid':'low';
+    // 高得点・低得点設問ピックアップ
+    const itemScores=sc.items.map((q,qi)=>({q,score:responses[qi]||0,qi}));
+    const sorted=[...itemScores].sort((a,b)=>b.score-a.score);
+    const topItem=sorted[0]?.score>=4?sorted[0]:null;
+    const botItem=sorted[sorted.length-1]?.score<=2?sorted[sorted.length-1]:null;
+    return {sc,i,total,max,pct,lv,topItem,botItem};
+  });
+
+  // ── ① タイプ別スコアバー ────────────────────────────────
+  let chart='';
+  Object.entries(TYPES).forEach(([tk,tv])=>{
+    let tot=0,mx=0;
+    tv.ids.forEach(id=>{
+      const si=SCALES.findIndex(s=>s.id===id);
+      if(si>=0&&ans[si])Object.values(ans[si]).forEach(v=>{tot+=v;mx+=5;});
+    });
+    const pct=mx>0?Math.round((tot/mx)*100):0;
+    chart+=`
+      <div class="bar-row">
+        <div class="bar-label">
+          <span class="bar-name">${tv.label}</span>
+          <span class="bar-score">${tot} / ${mx}　${pct}%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill ${TYPE_BAR[tk]}" data-p="${pct}"></div>
+        </div>
+      </div>`;
+  });
+  document.getElementById('chartArea').innerHTML=chart;
+
+  // ── ② 強みの承認（70%以上） ─────────────────────────────
+  const strengths=scaleScores.filter(s=>s.pct>=70);
+  let strengthHtml='';
+  if(strengths.length>0){
+    strengthHtml='<div class="strength-list">'+
+      strengths.map(s=>`
+        <div class="strength-badge">
+          <span class="strength-badge-icon">✦</span>
+          <span class="strength-badge-name">${s.sc.name}</span>
+          <span class="strength-badge-pct">${s.pct}%</span>
+        </div>`).join('')+
+      '</div>';
+  } else {
+    strengthHtml='<p class="strength-none">現時点ではすべてのスケールに伸びしろがあります。一緒に土台から積み上げていきましょう。</p>';
+  }
+  document.getElementById('strengthArea').innerHTML=strengthHtml;
+
+  // ── ③ 10スケール個別フィードバック（低スコア順） ──────────
+  const sorted=[...scaleScores].sort((a,b)=>a.pct-b.pct);
+  let cardsHtml='';
+  sorted.forEach((s,rank)=>{
+    const {sc,pct,lv,topItem,botItem}=s;
+    const msg=SCALE_MSG[sc.id]?.[lv]||'';
+    const lvLabel=lv==='high'?'強み':lv==='mid'?'伸びしろ':'伸びしろ';
+    const lvClass=lv==='high'?'lv-high':lv==='mid'?'lv-mid':'lv-low';
+    const barColor=TYPE_COLORS[sc.type];
+
+    // 高得点・低得点設問ピックアップ
+    let itemsHtml='';
+    if(topItem||botItem){
+      itemsHtml='<div class="scale-items-grid">';
+      if(topItem){
+        itemsHtml+=`
+          <div class="scale-item-box high">
+            <div class="scale-item-label">✦ 得点が高い項目</div>
+            <div class="scale-item-text">${topItem.q}</div>
+          </div>`;
+      }
+      if(botItem){
+        itemsHtml+=`
+          <div class="scale-item-box low">
+            <div class="scale-item-label">▽ 伸びしろのある項目</div>
+            <div class="scale-item-text">${botItem.q}</div>
+          </div>`;
+      }
+      itemsHtml+='</div>';
+    }
+
+    // 正確性の特殊表示
+    let specialHtml='';
+    if(sc.id==='accuracy'&&lv!=='high'){
+      specialHtml=`
+        <div class="accuracy-steps">
+          <div class="accuracy-steps-title">正確性の改善ステップ</div>
+          <div class="accuracy-step-list">
+            <div class="accuracy-step"><span class="accuracy-step-no">1</span>自分のミスのパターンを自覚する</div>
+            <div class="accuracy-step"><span class="accuracy-step-no">2</span>ミスを直したいという改善意思を持つ</div>
+            <div class="accuracy-step"><span class="accuracy-step-no">3</span>ミスの根本的な原因を特定する</div>
+            <div class="accuracy-step"><span class="accuracy-step-no">4</span>具体的な改善策を立てる</div>
+            <div class="accuracy-step"><span class="accuracy-step-no">5</span>対策を継続して実行・定着させる</div>
+          </div>
+        </div>`;
+    }
+
+    // 運用判断力の土台表示
+    if(sc.id==='decision'&&lv!=='high'){
+      const roots=[
+        {id:'language',name:'言語能力'},
+        {id:'conceptual',name:'概念化力'},
+        {id:'resolution',name:'解像度'},
+        {id:'tryerror',name:'挑戦'},
+      ];
+      const rootTags=roots.map(r=>{
+        const rs=scaleScores.find(x=>x.sc.id===r.id);
+        const isWeak=rs&&rs.pct<70;
+        return `<span class="root-tag ${isWeak?'weak':'ok'}">${r.name} ${rs?rs.pct+'%':'-'}</span>`;
+      }).join('');
+      specialHtml=`
+        <div class="decision-roots">
+          <div class="decision-roots-title">運用判断力を構成する土台スケール</div>
+          <div class="root-tags">${rootTags}</div>
+        </div>`;
+    }
+
+    cardsHtml+=`
+      <div class="scale-card" id="scard-${rank}">
+        <div class="scale-mini-bar">
+          <div class="scale-mini-fill" style="background:${barColor};width:0" data-p="${pct}"></div>
+        </div>
+        <div class="scale-card-hd" onclick="toggleCard(${rank})">
+          <div class="scale-card-left">
+            <span class="scale-card-rank">${rank+1}位</span>
+            <span class="scale-card-name">${sc.name}</span>
+            <span class="scale-card-type sc-type-tag ${sc.type}">${sc.tLabel.split('—')[0].trim()}</span>
+          </div>
+          <div class="scale-card-right">
+            <span class="scale-card-pct">${pct}%</span>
+            <span class="scale-lv-badge ${lvClass}">${lvLabel}</span>
+            <span class="scale-card-arrow">▼</span>
+          </div>
+        </div>
+        <div class="scale-card-body">
+          <p class="scale-feedback">${msg}</p>
+          ${itemsHtml}
+          ${specialHtml}
+        </div>
+      </div>`;
+  });
+  document.getElementById('scaleCardsArea').innerHTML=cardsHtml;
+
+  // ── ④ 優先順位ロジック ───────────────────────────────────
+  const getPct=id=>scaleScores.find(s=>s.sc.id===id)?.pct??0;
+  let priorityHtml='';
+  const langPct=getPct('language');
+  const concPct=getPct('conceptual');
+  const resPct=getPct('resolution');
+  const accPct=getPct('accuracy');
+  const decPct=getPct('decision');
+
+  let priorityScale='',priorityReason='',prioritySteps=[];
+
+  if(langPct<70){
+    priorityScale='言語能力';
+    priorityReason='言語能力はすべての非認知能力の土台です。ここが70%を下回っている場合、上位の能力を鍛えても効果が出にくい状態です。まずここから丁寧に積み上げていきましょう。';
+    prioritySteps=[{name:'言語能力',done:false},{name:'概念化力',done:false},{name:'解像度',done:false},{name:'応用層',done:false}];
+  } else if(concPct<70){
+    priorityScale='概念化力';
+    priorityReason='言語能力の土台は整っています。次のステップとして概念化力を鍛えることで、知識が点から体系へとつながっていきます。';
+    prioritySteps=[{name:'言語能力',done:true},{name:'概念化力',done:false},{name:'解像度',done:false},{name:'応用層',done:false}];
+  } else if(resPct<70){
+    priorityScale='解像度';
+    priorityReason='言語能力・概念化力という土台が整いました。次は解像度を高めることで、問題の本質を多角的に捉える力が育ちます。';
+    prioritySteps=[{name:'言語能力',done:true},{name:'概念化力',done:true},{name:'解像度',done:false},{name:'応用層',done:false}];
+  } else if(accPct<70){
+    priorityScale='正確性';
+    priorityReason='Quality層の土台が整ってきました。次は正確性を高めることで、実力が点数に正確に反映される状態を作ります。改善には段階的なステップが必要です。';
+    prioritySteps=[{name:'言語能力',done:true},{name:'概念化力',done:true},{name:'解像度',done:true},{name:'正確性',done:false}];
+  } else if(decPct<70){
+    priorityScale='運用判断力';
+    priorityReason='Quality層の土台がしっかり整っています。運用判断力は土台の総合力として発揮される力です。各土台スケールをさらに磨くことで自然と高まっていきます。';
+    prioritySteps=[{name:'言語能力',done:true},{name:'概念化力',done:true},{name:'解像度',done:true},{name:'運用判断力',done:false}];
+  } else {
+    // Quality層すべて70%以上→実行・メンタル層の最低スコアへ
+    const execMental=scaleScores.filter(s=>['grit','tryerror','goalthink','selfesteem','selfefficacy'].includes(s.sc.id));
+    const lowest=execMental.sort((a,b)=>a.pct-b.pct)[0];
+    priorityScale=lowest?.sc.name||'やり抜く力';
+    priorityReason='Quality層（学習の質）は高いレベルにあります。次は実行力・メンタル面のさらなる強化が合格への鍵になります。';
+    prioritySteps=[{name:'Quality層',done:true},{name:priorityScale,done:false}];
+  }
+
+  const stepsHtml=prioritySteps.map((s,i)=>`
+    <div class="priority-step">
+      <span class="priority-step-no">${s.done?'✓':i+1}</span>
+      <span class="priority-step-name" style="opacity:${s.done?.5:1}">${s.name}</span>
+      ${i<prioritySteps.length-1?'<span class="priority-step-arrow">→</span>':''}
+    </div>`).join('');
+
+  priorityHtml=`
+    <div class="priority-card">
+      <div class="priority-eyebrow">Priority Scale</div>
+      <div class="priority-main">まず<strong>「${priorityScale}」</strong>から取り組みましょう</div>
+      <div class="priority-reason">${priorityReason}</div>
+      <div class="priority-steps">${stepsHtml}</div>
+    </div>`;
+  document.getElementById('priorityArea').innerHTML=priorityHtml;
+
+  // ── お名前の表示・保存 ───────────────────────────────
+  const nameInput=document.getElementById('nameInput');
+  const name=nameInput?.value?.trim()||'';
+  try{if(name)localStorage.setItem('mdg_name',name);}catch(e){}
+  const resName=document.getElementById('resName');
+  if(resName) resName.textContent=name ? `${name} さんの診断結果` : '';
+
+  document.getElementById('resCard').classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  // localStorage メモ復元
+  try{
+    const memo=localStorage.getItem('mdg_memo');
+    if(memo)document.getElementById('memoArea').value=memo;
+  }catch(e){}
+  document.getElementById('memoArea').addEventListener('input',function(){
+    try{localStorage.setItem('mdg_memo',this.value);}catch(e){}
+  });
+
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.p+'%';});
+    document.querySelectorAll('.scale-mini-fill').forEach(b=>{b.style.width=b.dataset.p+'%';});
+  },300);
+}
+
+function toggleCard(rank){
+  const card=document.getElementById('scard-'+rank);
+  card.classList.toggle('open');
+}
+
+function printRes(){
+  // 全カードを展開してから印刷
+  document.querySelectorAll('.scale-card').forEach(c=>c.classList.add('open'));
+  window.print();
+}
+
+function retryDx(){
+  ans={};cur=0;
+  try{localStorage.removeItem('mdg_answers');localStorage.removeItem('mdg_memo');}catch(e){}
+  document.getElementById('resCard').classList.remove('on');
+  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  SCALES.forEach((_,i)=>{
+    document.getElementById('ai-'+i).innerHTML=`<strong>0</strong> / ${SCALES[i].items.length} 回答済み`;
+    document.getElementById('bn-'+i).disabled=true;
+  });
+  document.getElementById('pgWrap').style.display='none';
+  document.getElementById('introCard').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// localStorage復元
+function restore(){
+  try{
+    // お名前復元
+    const savedName=localStorage.getItem('mdg_name');
+    if(savedName){
+      const ni=document.getElementById('nameInput');
+      if(ni)ni.value=savedName;
+    }
+    const saved=localStorage.getItem('mdg_answers');
+    if(!saved)return;
+    ans=JSON.parse(saved);
+    Object.entries(ans).forEach(([si,qs])=>{
+      const i=parseInt(si);
+      Object.entries(qs).forEach(([qi,val])=>{
+        const opts=document.querySelectorAll(`#sc-${i} .item:nth-child(${parseInt(qi)+1}) .opt`);
+        if(opts[val-1])opts[val-1].classList.add('sel');
+      });
+      const done=Object.keys(qs).length;
+      const total=SCALES[i].items.length;
+      const ai=document.getElementById('ai-'+i);
+      if(ai)ai.innerHTML=`<strong>${done}</strong> / ${total} 回答済み`;
+      const bn=document.getElementById('bn-'+i);
+      if(bn)bn.disabled=done<total;
+    });
+  }catch(e){}
+}
+
+function clearData(){
+  try{
+    localStorage.removeItem('mdg_answers');
+    localStorage.removeItem('mdg_memo');
+    localStorage.removeItem('mdg_name');
+  }catch(e){}
+  ans={};cur=0;
+  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  SCALES.forEach((_,i)=>{
+    const ai=document.getElementById('ai-'+i);
+    const bn=document.getElementById('bn-'+i);
+    if(ai)ai.innerHTML=`<strong>0</strong> / ${SCALES[i].items.length} 回答済み`;
+    if(bn)bn.disabled=true;
+  });
+  const nameInput=document.getElementById('nameInput');
+  if(nameInput)nameInput.value='';
+  alert('前回の入力データをクリアしました。');
+}
+
+build();
+restore();
+
+</script>
+</body>
+</html>
